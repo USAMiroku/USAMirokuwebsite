@@ -3,6 +3,7 @@ import { useTranslation } from '../context/TranslationContext'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { resolveDonateHref, siteConfig } from '../config/siteConfig'
 import { grantContent } from '../data/grantContent'
+import { books } from '../data/books'
 
 function HomeLink({
   to,
@@ -116,6 +117,33 @@ export default function Home() {
               contact: 'Contact Us',
             },
           }
+
+  const booksCopy =
+    language === 'es'
+      ? {
+          kicker: 'Libros y publicaciones',
+          title: 'Lea las Enseñanzas de Meishu-sama',
+          body: 'Las Enseñanzas de Meishu-sama y otros libros, impresos y como libros electrónicos en Kindle y Apple Books.',
+          cta: 'Ver los libros',
+        }
+      : language === 'pt'
+        ? {
+            kicker: 'Livros e publicações',
+            title: 'Leia os Ensinamentos de Meishu-sama',
+            body: 'Os Ensinamentos de Meishu-sama e outros livros, impressos e em e-book no Kindle e no Apple Books.',
+            cta: 'Ver os livros',
+          }
+        : {
+            kicker: 'Books & Publications',
+            title: 'Read the Teachings of Meishu-sama',
+            body: 'The Teachings of Meishu-sama and other books, in print and as ebooks on Kindle and Apple Books.',
+            cta: 'Browse the books',
+          }
+
+  const featuredCovers = books
+    .filter((book) => book.id.startsWith('teachings-meishu-sama-volume-'))
+    .slice(0, 5)
+    .map((book) => ({ id: book.id, src: book.ebookCoverImage ?? book.coverImage, alt: `${book.title} ${book.subtitle}` }))
 
   return (
     <div className="min-h-screen bg-[#f8f4eb] text-deep-slate">
@@ -314,6 +342,33 @@ export default function Home() {
               </div>
             </article>
           </div>
+        </div>
+      </section>
+
+      <section className="bg-[#f8f4eb] px-4 pt-18 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-10 rounded-[30px] border border-[rgba(15,23,42,0.06)] bg-white px-6 py-10 shadow-[0_34px_80px_-52px_rgba(49,67,67,0.35)] md:flex-row md:justify-between md:px-12">
+          <div className="max-w-xl">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-sage-600/80">{booksCopy.kicker}</p>
+            <h2 className="mt-4 text-[2.4rem] leading-none text-[#314343]">{booksCopy.title}</h2>
+            <p className="mt-4 text-base leading-8 text-slate-500">{booksCopy.body}</p>
+            <div className="mt-6">
+              <HomeLink to="/books" tone="dark">
+                {booksCopy.cta}
+              </HomeLink>
+            </div>
+          </div>
+          <Link to="/books" aria-label={booksCopy.cta} className="flex shrink-0 items-center pr-2">
+            {featuredCovers.map((cover, index) => (
+              <img
+                key={cover.id}
+                src={cover.src}
+                alt={cover.alt}
+                loading="lazy"
+                className={`h-32 w-[5.5rem] rounded-md object-cover shadow-[0_10px_24px_rgba(0,0,0,0.18)] sm:h-40 sm:w-28 ${index > 0 ? '-ml-5' : ''}`}
+                style={{ transform: `rotate(${(index - 2) * 3}deg)` }}
+              />
+            ))}
+          </Link>
         </div>
       </section>
 

@@ -92,3 +92,16 @@ updated workflow; the release record identifies the deployed source commit.
   Representative phone/desktop book cards inspected visually. Supplied Apple
   pages resolved through browser retrieval or direct HTTP title checks.
 - Production source commit and deployment URL are recorded in DEPLOYMENTS.md.
+
+## 2026-12-10 — Make the Books page easier to find
+
+Requested by Guilherme: the Books page was only linked from the footer.
+
+- Add Books to the public top navigation (desktop and phone menu), between
+  Community Programs and Locations, using the existing EN/ES/PT nav label.
+- Add a "Read the Teachings of Meishu-sama" section to the homepage, above the
+  Visit, Contact, Support band, with EN/ES/PT copy, the first five Teachings
+  ebook covers from src/data/books.ts and a Browse the books button to /books.
+- Validation: build and nine form PDF/overflow checks passed. Lint has only the
+  existing unrelated LearningAdminCenterActivities warning. Chrome checks at
+  390, 1280 and 1440px: no horizontal overflow, nav fits, section renders.

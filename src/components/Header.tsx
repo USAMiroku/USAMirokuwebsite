@@ -82,6 +82,7 @@ function PublicHeader() {
     { to: '/activities', label: t.nav.activities },
     { to: '/special-services', label: t.nav.specialServices },
     { to: '/community-programs', label: grantContent[language].programsNav },
+    { to: '/books', label: t.nav.books },
     { to: '/locations', label: t.nav.locations },
     { to: '/contact', label: t.nav.contact },
   ]
